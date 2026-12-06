@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -22,13 +24,16 @@ from sklearn.tree import DecisionTreeClassifier, plot_tree
 # ----------------------------
 # PAGE CONFIG (Design)
 # ----------------------------
+logo = str(Path(__file__).resolve().parent / "assets" / "logo.svg")
+
 st.set_page_config(
     page_title="Diagnostic Diabète",
-    page_icon="🩺",
+    page_icon=logo,
     layout="wide"
 )
+st.logo(logo, icon_image=logo)
 
-st.title("🩺 Diagnostic du diabète (Streamlit + ML)")
+st.title("Diagnostic du diabète (Streamlit + ML)")
 st.caption("Nettoyage → Feature Engineering → Régression Logistique / Arbre de décision → Évaluation")
 
 # ----------------------------
